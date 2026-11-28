@@ -27,10 +27,11 @@ import build123d as bd
 
 from cad import model
 
-# The bottle (measure yours): the ring under the mouth and the bore.
-LIP_D = model.param("lip_d", 29.5, min=27, max=32, unit="mm")     # ring outside diameter
-LIP_H = model.param("lip_h", 7.0, min=4, max=10, unit="mm")       # mouth to the ring's underside
-NECK_D = model.param("neck_d", 26.0, min=23, max=29, unit="mm")   # neck just under the ring
+# The bottle, measured with calipers on the person's sparkling-wine bottle (the first print,
+# made for typical champagne numbers of 29.5 / 7 / 26 mm, was too tight on it).
+LIP_D = model.param("lip_d", 33.0, min=27, max=35, unit="mm")     # ring outside diameter
+LIP_H = model.param("lip_h", 17.0, min=4, max=20, unit="mm")      # mouth to the ring's underside
+NECK_D = model.param("neck_d", 28.5, min=23, max=31, unit="mm")   # neck just under the ring
 BORE_D = model.param("bore_d", 17.5, min=16, max=19, unit="mm")   # bore at the mouth
 
 # Fits for FDM PLA with a 0.4 mm nozzle.
@@ -42,7 +43,7 @@ THREAD_GAP = 0.35    # radial play between the two threads
 PITCH = 4.0
 DEPTH = 1.3
 FLANK_DEG = 45.0
-FORK_ROOT_R = 20.5
+FORK_ROOT_R = 22.0   # the C keeps 4.5 mm of wall round a 35 mm slot
 FORK_CREST_R = FORK_ROOT_R + DEPTH
 FORK_RIDGE = 3.2     # the fork ridge's width at its root
 CAP_ROOT_R = FORK_CREST_R + THREAD_GAP
@@ -53,7 +54,7 @@ THREAD_STOP_DEG = 58.0   # the thread ends this far each side of the C's mouth, 
 
 # The fork, in bottle coordinates: the mouth at z = 0, the ring's underside at z = -LIP_H.
 FLANGE_T = 6.0
-FLANGE_D = 54.0
+FLANGE_D = 60.0     # wider than the cap: the grip you hold while screwing
 FORK_TOP = 6.0
 
 # The plug: a cylinder, then a cone that seals on the bore's edge.
@@ -63,7 +64,7 @@ CONE_L = 12.0
 STEM_L = 7.0
 
 # The cap.
-CAP_D = 50.0
+CAP_D = 56.0
 CAP_TOP = 3.0
 CAP_INNER_H = 15.0
 GRIP_RIBS = 24
@@ -228,8 +229,8 @@ def champagne_stopper_kappe():
 
 @model
 def champagne_stopper_plate():
-    fork = bd.Pos(-30, 0, 0) * _fork_as_printed()
-    cap = bd.Pos(30, 0, 0) * _cap_as_printed()
+    fork = bd.Pos(-33, 0, 0) * _fork_as_printed()
+    cap = bd.Pos(33, 0, 0) * _cap_as_printed()
     fork.label, fork.color = "gabel", PLA_FORK
     cap.label, cap.color = "kappe", PLA_CAP
     return bd.Compound(children=[fork, cap], label="champagne_stopper_plate")
