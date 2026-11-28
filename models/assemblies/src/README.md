@@ -3,7 +3,7 @@
 `models/assemblies` on cadgen 0.8: the repo's demo assemblies, one group per
 assembly, each model a `@model` that writes nothing. `src/<group>/` holds the group's
 scripts and its own `lib/`. A group imports its siblings and its
-own `lib/`, and nothing across groups. There are 23 models. The old project had
+own `lib/`, and nothing across groups. There are 27 models. The old project had
 27 decorated files: `link_robot` and `research_humanoid` were three each, and
 each is one model now.
 
@@ -17,6 +17,7 @@ cad model snapshot "$ID" gear.png --pose half_cycle      # ID: the id: line the 
 
 | Script | Model | What it is |
 | --- | --- | --- |
+| `champagne_stopper/champagne_stopper.py` | `champagne_stopper`, `champagne_stopper_{gabel,kappe,plate}` | All-PLA champagne stopper for a Bambu Lab A1 mini: a C-fork under the bottle's ring and a screw cap whose cone seals the bore; the parts as printed, and both on one plate for the 3MF |
 | `compact_humanoid/compact_humanoid.py` | `compact_humanoid` | 28-DOF compact humanoid concept; each actuator axis is an unconnected joint on its cartridge, so there is no mechanism (none before either) |
 | `cutaway_turbofan_engine/cutaway_turbofan_engine.py` | `cutaway_turbofan_engine` | Labeled multi-body cutaway turbofan |
 | `flying_car/flying_car.py` | `flying_car` | Four-rotor flying car concept |
