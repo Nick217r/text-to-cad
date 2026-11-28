@@ -27,10 +27,12 @@ import build123d as bd
 
 from cad import model
 
-# The bottle, measured with calipers on the person's sparkling-wine bottle (the first print,
-# made for typical champagne numbers of 29.5 / 7 / 26 mm, was too tight on it).
+# The bottle, a Jules Mumm Sekt measured with calipers (the first print, made for typical
+# champagne numbers of 29.5 / 7 / 26 mm, was too tight on it). The ring height is the first
+# print's 7 mm: a fork for the measured 17 mm stood so high that the cap met its top before the
+# cone reached the bore. The wide slot runs the whole core, so a ring up to 13 mm still fits.
 LIP_D = model.param("lip_d", 33.0, min=27, max=35, unit="mm")     # ring outside diameter
-LIP_H = model.param("lip_h", 17.0, min=4, max=20, unit="mm")      # mouth to the ring's underside
+LIP_H = model.param("lip_h", 7.0, min=4, max=20, unit="mm")       # mouth to the ring's underside
 NECK_D = model.param("neck_d", 28.5, min=23, max=31, unit="mm")   # neck just under the ring
 BORE_D = model.param("bore_d", 17.5, min=16, max=19, unit="mm")   # bore at the mouth
 
@@ -50,7 +52,7 @@ CAP_ROOT_R = FORK_CREST_R + THREAD_GAP
 CAP_CREST_R = FORK_ROOT_R + THREAD_GAP
 CAP_RIDGE = 3.2      # the cap ridge's width at its root
 
-THREAD_STOP_DEG = 62.0   # the thread ends this far each side of the C's mouth, radially
+THREAD_STOP_DEG = 66.0   # the thread ends this far each side of the C's mouth, radially, past the rounded tips
 
 # The fork, in bottle coordinates: the mouth at z = 0, the ring's underside at z = -LIP_H.
 FLANGE_T = 6.0
