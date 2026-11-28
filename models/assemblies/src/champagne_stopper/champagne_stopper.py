@@ -43,18 +43,18 @@ THREAD_GAP = 0.35    # radial play between the two threads
 PITCH = 4.0
 DEPTH = 1.3
 FLANK_DEG = 45.0
-FORK_ROOT_R = 22.0   # the C keeps 4.5 mm of wall round a 35 mm slot
+FORK_ROOT_R = 20.5   # the first cap's thread, so the printed cap is reused; 3.5 mm of wall round a 34 mm slot
 FORK_CREST_R = FORK_ROOT_R + DEPTH
 FORK_RIDGE = 3.2     # the fork ridge's width at its root
 CAP_ROOT_R = FORK_CREST_R + THREAD_GAP
 CAP_CREST_R = FORK_ROOT_R + THREAD_GAP
 CAP_RIDGE = 3.2      # the cap ridge's width at its root
 
-THREAD_STOP_DEG = 58.0   # the thread ends this far each side of the C's mouth, radially
+THREAD_STOP_DEG = 62.0   # the thread ends this far each side of the C's mouth, radially
 
 # The fork, in bottle coordinates: the mouth at z = 0, the ring's underside at z = -LIP_H.
 FLANGE_T = 6.0
-FLANGE_D = 60.0     # wider than the cap: the grip you hold while screwing
+FLANGE_D = 56.0     # wider than the cap: the grip you hold while screwing
 FORK_TOP = 6.0
 
 # The plug: a cylinder, then a cone that seals on the bore's edge.
@@ -64,7 +64,7 @@ CONE_L = 12.0
 STEM_L = 7.0
 
 # The cap.
-CAP_D = 56.0
+CAP_D = 50.0
 CAP_TOP = 3.0
 CAP_INNER_H = 15.0
 GRIP_RIBS = 24
@@ -127,7 +127,7 @@ def _fork():
 
     core_h = FORK_TOP + LIP_H
     # The core round the ring: a C, its slot open towards -Y, the arms' tips rounded.
-    half = (LIP_D + 2 * SLIDE_GAP + 1.0) / 2
+    half = (LIP_D + 2 * SLIDE_GAP) / 2
     c_face = bd.Circle(FORK_ROOT_R) - (bd.Circle(half) + bd.Pos(0, -40) * bd.Rectangle(2 * half, 80))
     c_face = bd.fillet([v for v in c_face.vertices() if v.Y < -1], 1.5)
     core = bd.Pos(0, 0, -LIP_H) * bd.extrude(c_face, core_h)
